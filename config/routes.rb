@@ -1,20 +1,4 @@
 Rails.application.routes.draw do
-  get "tags/index"
-  get "tags/show"
-  get "tasks/index"
-  get "tasks/show"
-  get "tasks/new"
-  get "tasks/create"
-  get "tasks/edit"
-  get "tasks/update"
-  get "tasks/destroy"
-  get "courses/index"
-  get "courses/show"
-  get "courses/new"
-  get "courses/create"
-  get "courses/edit"
-  get "courses/update"
-  get "courses/destroy"
   root "courses#index"
 
   get "/signup", to: "users#new"
@@ -28,5 +12,14 @@ Rails.application.routes.draw do
     resources :tasks
   end
 
-  resources :tags
+  resources :tags, only: [:index, :show]
+
+  namespace :api do
+    post "/signup", to: "users#create"
+    post "/login", to: "sessions#create"
+
+    resources :courses, only: [:index, :show] do
+      resources :tasks, only: [:index, :show]
+    end
+  end
 end
