@@ -1,0 +1,15 @@
+<h1>My Courses</h1>
+
+<%= link_to "New Course", new_course_path %>
+
+<% if @courses.any? %>
+  <ul>
+    <% @courses.each do |course| %>
+      <li>
+        <%= link_to course.title, course_path(course) %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>You do not have any courses yet.</p>
+<% end %>

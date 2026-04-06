@@ -1,0 +1,13 @@
+<h1><%= @tag.name %></h1>
+
+<h2>Tasks</h2>
+
+<% if @tag.tasks.any? %>
+  <ul>
+    <% @tag.tasks.each do |task| %>
+      <li><%= task.title %></li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No tasks for this tag yet.</p>
+<% end %>

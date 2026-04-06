@@ -1,0 +1,28 @@
+<%= form_with model: [@course, @task] do |f| %>
+  <div>
+    <%= f.label :title %>
+    <%= f.text_field :title %>
+  </div>
+
+  <div>
+    <%= f.label :description %>
+    <%= f.text_area :description %>
+  </div>
+
+  <div>
+    <%= f.label :due_date %>
+    <%= f.date_field :due_date %>
+  </div>
+
+  <div>
+    <%= f.label :status %>
+    <%= f.text_field :status %>
+  </div>
+
+  <div>
+    <%= f.label :tag_ids, "Tags" %><br>
+    <%= f.collection_check_boxes :tag_ids, Tag.all, :id, :name %>
+  </div>
+
+  <%= f.submit %>
+<% end %>
